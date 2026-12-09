@@ -77,8 +77,8 @@ export async function generateMetadata({
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf8f4' },
-    { media: '(prefers-color-scheme: dark)', color: '#12100e' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f6fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b1a78' },
   ],
 };
 
@@ -116,7 +116,7 @@ export default async function LocaleLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <ThemeProvider attribute="data-theme" defaultTheme="light">
+        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
           <NextIntlClientProvider messages={clientMessages}>
             <a
               href="#main"

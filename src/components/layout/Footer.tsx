@@ -8,7 +8,7 @@ export function Footer() {
   const nav = useTranslations('nav');
 
   return (
-    <footer className="relative z-10 border-t border-line-2">
+    <footer className="relative z-10 border-t-[3px] border-fg">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-6">
         <div>
           <p className="text-base text-muted">{t('statement')}</p>

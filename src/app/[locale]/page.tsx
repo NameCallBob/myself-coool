@@ -68,27 +68,31 @@ export default async function HomePage({ params }: Props) {
   ];
 
   return (
-    <div className="home-shell">
-      <aside className="home-card" aria-label={h('kicker')}>
-        <p className="home-kicker">{h('kicker')}</p>
-        <Avatar size={96} title={about('avatarAlt')} className="home-avatar" />
-        <h1 className="home-name">{h('name')}</h1>
-        <p className="home-stance">{h('stance')}</p>
-        <dl className="home-tally">
-          <div>
-            <dt>{h('sideCount')}</dt>
-            <dd>{entries.length}</dd>
-          </div>
-          <div>
-            <dt>{h('sideLive')}</dt>
-            <dd>{live}</dd>
-          </div>
-          <div>
-            <dt>{h('sideMaintained')}</dt>
-            <dd>{maintained}</dd>
-          </div>
-        </dl>
-        <nav className="home-card-links" aria-label={h('kicker')}>
+    <div className="hm">
+      <header className="hm-top">
+        <p className="hm-kicker">
+          {h('kicker')} · {entries.length}
+        </p>
+        <h1 className="hm-wordmark">{h('name')}</h1>
+        <div className="hm-intro">
+          <p className="hm-stance">{h('stance')}</p>
+          <Avatar size={112} title={about('avatarAlt')} className="hm-avatar" />
+          <dl className="hm-tally">
+            <div>
+              <dt>{h('sideCount')}</dt>
+              <dd>{entries.length}</dd>
+            </div>
+            <div>
+              <dt>{h('sideLive')}</dt>
+              <dd>{live}</dd>
+            </div>
+            <div>
+              <dt>{h('sideMaintained')}</dt>
+              <dd>{maintained}</dd>
+            </div>
+          </dl>
+        </div>
+        <nav className="hm-links" aria-label={h('kicker')}>
           <Link href="/about">{h('sideAbout')} →</Link>
           <Link href="/island">{h('sideIsland')} →</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -96,7 +100,7 @@ export default async function HomePage({ params }: Props) {
             github.com/NameCallBob
           </a>
         </nav>
-      </aside>
+      </header>
 
       <div className="home-main">
         <section aria-labelledby="archive-heading">

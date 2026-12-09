@@ -67,17 +67,17 @@ function NavBar() {
 
   return (
     <>
-    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-line-2 bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.4]">
+    <header className="site-header fixed inset-x-0 top-0 z-50 border-b-[3px] border-fg bg-[var(--glass)] backdrop-blur-[8px]">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-6"
+        className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-6"
       >
         <Link
           href="/"
           aria-label={t('home')}
-          className="font-mono text-sm tracking-[0.08em] text-fg"
+          className="font-extrabold text-lg tracking-[-0.02em] text-fg"
         >
-          <span className="text-accent">◆</span> BINBIN
+          <span className="text-accent">●</span> binbin
         </Link>
 
         {/* Desktop links */}
@@ -89,7 +89,7 @@ function NavBar() {
                 key={href}
                 href={href}
                 aria-current={current ? 'page' : undefined}
-                className={`text-base transition-colors duration-200 ${
+                className={`text-lg font-semibold transition-colors duration-200 ${
                   current
                     ? 'text-fg underline decoration-accent decoration-2 underline-offset-[6px]'
                     : 'text-muted hover:text-fg'
