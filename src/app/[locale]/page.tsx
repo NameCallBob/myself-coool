@@ -9,6 +9,10 @@ import { PROJECTS } from '../../../content/projects';
 import { PROJECT_PERIODS } from '../../../content/periods';
 import { buildTimeline, endOf, startOf, timeExtent } from '../../../content/timeline';
 import { figuresFor } from '../../../content/figures';
+import { islandPlan } from '../../../content/island';
+import { packRows } from '../../../content/timeline';
+import { IslandStage, type IslandCopy } from '@/components/island/IslandStage';
+import '@/styles/island.css';
 import '@/styles/trace.css';
 import '@/styles/track.css';
 import '@/styles/home.css';
@@ -40,6 +44,35 @@ export default async function HomePage({ params }: Props) {
   const total = extent.to - extent.from;
   const figures = figuresFor(BUILT_AT);
 
+  // The island is the same spans, built up; the scrubber under it is the
+  // same waterfall, shrunk to a strip.
+  const plan = islandPlan(BUILT_AT);
+  const rows = packRows(spans, 20 * 86_400_000).map((row) =>
+    row.map((span) => ({
+      from: Number.isFinite(span.start) ? span.start : plan.from,
+      to: span.end,
+      kind: span.kind,
+    }))
+  );
+  const island = (key: string) => h(`island.${key}`);
+  const copy: IslandCopy = {
+    caption: island('caption'),
+    replay: island('replay'),
+    scrub: island('scrub'),
+    underway: island('underway'),
+    inUse: island('inUse'),
+    finished: island('finished'),
+    openCase: island('openCase'),
+    noCase: island('noCase'),
+    unrecorded: island('unrecorded'),
+    present: island('present'),
+    states: Object.fromEntries(
+      ['planned', 'building', 'reworking', 'maintained', 'live', 'done', 'role', 'roleDone', 'study', 'program', 'programDone'].map(
+        (key) => [key, island(`states.${key}`)]
+      )
+    ) as IslandCopy['states'],
+  };
+
   /** Where a project sits on the shared axis, as percentages. */
   const track = (slug: string) => {
     const period = PROJECT_PERIODS[slug];
@@ -64,12 +97,16 @@ export default async function HomePage({ params }: Props) {
   ];
 
   return (
-    <div className={`home-wrap ${displaySerif.variable}`}>
-      {/* The kicker names what the page is, not what it is projected on —
-          the projector metaphor left with the old composition. */}
-      <p className="home-kicker">{h('kicker')}</p>
-      <h1 className="home-name">{h('name')}</h1>
-      <p className="home-stance">{h('stance')}</p>
+    <div className={displaySerif.variable}>
+      <IslandStage plan={plan} rows={rows} copy={copy} locale={locale}>
+        <p className="home-kicker">{h('kicker')}</p>
+        <h1 id="isl-name" className="home-name">
+          {h('name')}
+        </h1>
+        <p className="home-stance">{h('stance')}</p>
+      </IslandStage>
+
+    <div className="home-wrap home-wrap--after">
 
       {/* ── The trace ─────────────────────────── */}
       <section className="home-section" aria-labelledby="trace-heading">
@@ -175,6 +212,7 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
       </section>
+    </div>
     </div>
   );
 }

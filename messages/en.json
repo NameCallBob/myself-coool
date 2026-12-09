@@ -11,7 +11,8 @@
   },
   "footer": {
     "statement": "An engineering-notes record of the systems I build and run.",
-    "github": "GitHub profile"
+    "github": "GitHub profile",
+    "analytics": "Page views are counted with Google Analytics. The tool pages load none of it and send nothing."
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -28,13 +29,38 @@
     "workAll": "All projects",
     "rulesTitle": "The rules that stayed",
     "rulesLede": "Not principles read somewhere. Each came from one specific thing, caught in acceptance or in the week before launch. They are written as rules rather than as virtues, because a virtue is not evidence of anything.",
-    "kicker": "2023 — now, on one axis",
+    "kicker": "2023 — now, built up as an island",
     "name": "binbin",
     "stance": "The back ends I write are in use right now.",
     "contactTitle": "Say hello",
     "liveStorefront": "storefront",
     "liveAlumni": "live on the university domain",
-    "liveBorrow": "in daily departmental use"
+    "liveBorrow": "in daily departmental use",
+    "island": {
+      "caption": "Each building is a real stretch of work on the timeline; its height is how long it actually took. Reworked projects carry extra kraft-card floors on the roof. In dark mode, lit windows mark what is still running or still being worked on. Drag to turn the island; drag the timeline to rewind.",
+      "replay": "Replay",
+      "scrub": "Timeline — arrow keys move a month",
+      "underway": "under way",
+      "inUse": "in production",
+      "finished": "finished",
+      "openCase": "Click to open the case study →",
+      "noCase": "Experience — no separate case study",
+      "unrecorded": "end not recorded",
+      "present": "now",
+      "states": {
+        "planned": "—",
+        "building": "building",
+        "reworking": "reworking",
+        "maintained": "maintained",
+        "live": "live",
+        "done": "done",
+        "role": "employed",
+        "roleDone": "left",
+        "study": "enrolled",
+        "program": "in program",
+        "programDone": "completed"
+      }
+    }
   },
   "work": {
     "title": "Projects",

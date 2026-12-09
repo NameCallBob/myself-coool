@@ -200,3 +200,11 @@
     transform: none;
   }
 }
+
+/* Below the island stage the page no longer opens with the hero. */
+.home-wrap--after {
+  padding-top: 2rem;
+}
+.home-wrap--after > .home-section:first-child {
+  margin-top: 2rem;
+}

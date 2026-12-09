@@ -9,6 +9,7 @@ import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { GridGuides } from '@/components/layout/GridGuides';
 import { SiteJsonLd } from '@/lib/jsonld';
+import { Analytics } from '@/components/analytics/Analytics';
 import { alternatesFor, OG_IMAGE, ogFor } from '@/lib/seo';
 import { SITE_URL } from '../../../content/site';
 import '../globals.css';
@@ -129,6 +130,7 @@ export default async function LocaleLayout({
               {children}
             </main>
             <Footer />
+            <Analytics />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

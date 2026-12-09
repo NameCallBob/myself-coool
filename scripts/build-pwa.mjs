@@ -131,7 +131,32 @@ writeFileSync(swPath, sw.replace('__BUILD_ID__', buildId));
 
 const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
 
-function policyFor(html) {
+/**
+ * Google Analytics runs on the brand pages of a build that was given an ID —
+ * never on /tools, whose policy stays closed. These are the hosts Google
+ * documents for a GA4 tag.
+ */
+const GA = process.env.NEXT_PUBLIC_GA_ID
+  ? {
+      script: ['https://*.googletagmanager.com'],
+      // Current gtag.js also posts hits to www.google.com/g/collect — found by
+      // watching a real page, not in the older host list — and Google Signals
+      // uses doubleclick.
+      connect: [
+        'https://*.google-analytics.com',
+        'https://*.analytics.google.com',
+        'https://*.googletagmanager.com',
+        'https://*.google.com',
+        'https://*.g.doubleclick.net',
+      ],
+      img: ['https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://*.google.com', 'https://*.g.doubleclick.net'],
+    }
+  : null;
+
+const isToolPage = (file) => /[\\/]tools(?:[\\/]|\.html$)/.test(relative(OUT, file));
+
+function policyFor(html, file) {
+  const ga = GA && !isToolPage(file) ? GA : { script: [], connect: [], img: [] };
   const hashes = new Set();
   for (const match of html.matchAll(INLINE_SCRIPT)) {
     const body = match[1];
@@ -141,14 +166,15 @@ function policyFor(html) {
 
   return [
     "default-src 'self'",
-    // The whole point. No fetch, XHR, WebSocket or beacon may leave the origin.
-    "connect-src 'self'",
-    `script-src 'self' ${[...hashes].join(' ')}`.trim(),
+    // The whole point. No fetch, XHR, WebSocket or beacon may leave the origin
+    // (on /tools always; elsewhere, only to Google Analytics when enabled).
+    ["connect-src 'self'", ...ga.connect].join(' '),
+    ["script-src 'self'", ...ga.script, ...hashes].join(' '),
     // Styles stay inline-permissive: element style attributes are used
     // throughout the bench, and a style injection cannot exfiltrate anything
     // once connect-src and img-src are closed.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    ["img-src 'self' data: blob:", ...ga.img].join(' '),
     "media-src 'self' blob:",
     "font-src 'self'",
     "worker-src 'self' blob:",
@@ -167,7 +193,7 @@ for (const file of htmlFiles) {
   const head = html.indexOf('<head>');
   if (head === -1) continue;
 
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${policyFor(html)}">`;
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${policyFor(html, file)}">`;
   const at = head + '<head>'.length;
   writeFileSync(file, html.slice(0, at) + meta + html.slice(at));
   patched += 1;

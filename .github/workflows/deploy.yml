@@ -29,7 +29,11 @@ jobs:
       # 工具邏輯的單元測試。跑在 node --test 上,沒有額外依賴。
       - run: npm test
 
+      # GA4 評估 ID 放在 repo 的 Actions variable(Settings → Secrets and variables
+      # → Actions → Variables → GA_MEASUREMENT_ID)。沒設就整段不輸出。
       - run: npm run build
+        env:
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       # /tools 這一頁對讀者的承諾是「載入之後不發出任何網路請求」,
       # 而那句話只有在這裡被強制執行才算數:verify 會載入每一個頁面、

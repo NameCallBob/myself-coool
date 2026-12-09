@@ -11,7 +11,8 @@
   },
   "footer": {
     "statement": "以工程文件的形式,記錄我建置與維運的系統。",
-    "github": "GitHub 個人頁"
+    "github": "GitHub 個人頁",
+    "analytics": "本站以 Google Analytics 統計瀏覽次數;工具頁不載入,也不送出任何資料。"
   },
   "a11y": {
     "skipToContent": "跳至主要內容",
@@ -28,13 +29,38 @@
     "workAll": "全部專案",
     "rulesTitle": "留下來的規則",
     "rulesLede": "這三條不是讀來的原則,每一條都來自一件具體的事——在驗收或上線前被攔下來的東西。它們寫成規則,不是寫成美德,因為美德不構成證據。",
-    "kicker": "2023 — 現在,一條時間軸",
+    "kicker": "2023 — 現在,蓋起來的一座島",
     "name": "binbin",
     "stance": "我寫的後端,現在有人在用。",
     "contactTitle": "歡迎來信",
     "liveStorefront": "電商前台",
     "liveAlumni": "校方網域營運中",
-    "liveBorrow": "系所日常使用中"
+    "liveBorrow": "系所日常使用中",
+    "island": {
+      "caption": "每一棟建築是時間軸上的一段真實工作,高度是它實際花掉的時間;重整過的專案,屋頂上會多出牛皮紙色的樓層。夜間模式亮燈的,是現在還在營運或還在做的。拖曳可以轉動島,拖動下方的時間軸可以倒轉。",
+      "replay": "重播",
+      "scrub": "時間軸,可用方向鍵逐月移動",
+      "underway": "進行中",
+      "inUse": "營運中",
+      "finished": "已完工",
+      "openCase": "點一下開啟案例 →",
+      "noCase": "經歷,沒有獨立案例頁",
+      "unrecorded": "結束時間未記載",
+      "present": "現在",
+      "states": {
+        "planned": "—",
+        "building": "施工中",
+        "reworking": "重整中",
+        "maintained": "維護中",
+        "live": "營運中",
+        "done": "已完工",
+        "role": "在職",
+        "roleDone": "已離職",
+        "study": "在學",
+        "program": "參與中",
+        "programDone": "結業"
+      }
+    }
   },
   "work": {
     "title": "專案經歷",

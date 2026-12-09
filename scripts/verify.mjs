@@ -79,6 +79,14 @@ async function drain(page, seen) {
 const foreign = (urls) =>
   urls.filter((url) => !url.startsWith(ORIGIN) && !url.startsWith('data:') && !url.startsWith('blob:'));
 
+/**
+ * Google Analytics, when the build has an ID. Brand pages may reach it; tool
+ * pages may not, ever. Requests are answered locally so a verify run never
+ * lands in the real property's numbers.
+ */
+const GA_HOST = /^https:\/\/[^/]*\.(googletagmanager|google-analytics|analytics\.google|google|g\.doubleclick)\.(com|net)\//;
+const isBench = (path) => /\/tools(\/|$)/.test(path);
+
 /* ── Page checks ──────────────────────────── */
 
 const brand = ['/zh-TW', '/en', '/zh-TW/work', '/zh-TW/about', '/zh-TW/ai'];
@@ -87,6 +95,9 @@ const tools = (ALL ? BUILT_TOOLS : BUILT_TOOLS.slice(0, 12)).map((slug) => `/zh-
 const paths = [...brand, ...bench, ...tools];
 
 const context = await browser.newContext();
+await context.route(GA_HOST, (route) =>
+  route.fulfill({ status: 204, contentType: 'text/javascript', body: '' })
+);
 let checked = 0;
 
 for (const path of paths) {
@@ -118,7 +129,7 @@ for (const path of paths) {
 
     await drain(page, seen);
 
-    const outside = foreign(seen.requests);
+    const outside = foreign(seen.requests).filter((url) => isBench(path) || !GA_HOST.test(url));
     if (outside.length) note(path, `cross-origin request: ${outside.slice(0, 3).join(', ')}`);
     if (seen.csp.length) note(path, `CSP: ${[...new Set(seen.csp)].slice(0, 3).join(' | ')}`);
     if (seen.errors.length) note(path, `page error: ${seen.errors[0]}`);
@@ -127,6 +138,37 @@ for (const path of paths) {
     checked += 1;
   } catch (error) {
     note(path, error.message);
+  } finally {
+    await page.close();
+  }
+}
+
+/* ── Soft navigation into the bench ───────── */
+
+// A visit that starts on the home page has analytics loaded; following a
+// link into /tools must still send nothing from then on.
+{
+  const { page, seen } = await open(context);
+  try {
+    await page.goto(`${ORIGIN}/zh-TW`, { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    const before = seen.requests.length;
+    await page.locator('header a[href$="/tools"]').first().click();
+    await page.waitForURL(/\/tools$/, { timeout: 10_000 });
+    await page.waitForTimeout(800);
+    const tool = page.locator('a[href*="/tools/"]').first();
+    if (await tool.count()) {
+      await tool.click();
+      await page.waitForTimeout(800);
+      const area = page.locator('textarea, input[type="text"]').first();
+      if (await area.count()) await area.fill('soft-nav check').catch(() => undefined);
+      await page.waitForTimeout(400);
+    }
+    const leaked = foreign(seen.requests.slice(before));
+    if (leaked.length) note('/zh-TW → /tools (soft)', `cross-origin request: ${leaked.slice(0, 3).join(', ')}`);
+    if (seen.errors.length) note('/zh-TW → /tools (soft)', `page error: ${seen.errors[0]}`);
+  } catch (error) {
+    note('/zh-TW → /tools (soft)', error.message);
   } finally {
     await page.close();
   }
