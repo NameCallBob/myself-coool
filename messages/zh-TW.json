@@ -29,7 +29,7 @@
     "workAll": "全部專案",
     "rulesTitle": "留下來的規則",
     "rulesLede": "這三條不是讀來的原則,每一條都來自一件具體的事——在驗收或上線前被攔下來的東西。它們寫成規則,不是寫成美德,因為美德不構成證據。",
-    "kicker": "2023 — 現在,蓋起來的一座島",
+    "kicker": "館藏目錄 · 2023 至今",
     "name": "binbin",
     "stance": "我寫的後端,現在有人在用。",
     "contactTitle": "歡迎來信",
@@ -60,7 +60,47 @@
         "program": "參與中",
         "programDone": "結業"
       }
-    }
+    },
+    "archiveTitle": "目錄",
+    "archiveLede": "每張卡片是一個做過的系統,編號依開工順序。可以當清單翻、攤成時間軸看哪些同時在跑,或依領域的顏色看工作的形狀。",
+    "sideCount": "館藏",
+    "sideLive": "營運中",
+    "sideMaintained": "維護中",
+    "sideAbout": "關於我",
+    "sideIsland": "用方塊島看一遍",
+    "archive": {
+      "viewLabel": "檢視方式",
+      "views": {
+        "list": "清單",
+        "timeline": "時間軸",
+        "spectrum": "色譜"
+      },
+      "search": "搜尋",
+      "searchPlaceholder": "名稱、技術、領域……",
+      "allDomains": "全部",
+      "domains": {
+        "fullstack": "全端",
+        "backend": "後端",
+        "frontend": "前端",
+        "mobile": "行動 App",
+        "ai": "AI 整合"
+      },
+      "states": {
+        "building": "施工中",
+        "maintained": "維護中",
+        "live": "營運中",
+        "done": "已完工",
+        "unrecorded": "完工日未載",
+        "undated": "時間未載"
+      },
+      "count": "{shown} / {total} 筆",
+      "empty": "沒有符合的館藏。",
+      "clear": "清除條件",
+      "present": "現在",
+      "unrecorded": "未載",
+      "undated": "時間未載"
+    },
+    "islandKicker": "2023 — 現在,蓋起來的一座島"
   },
   "work": {
     "title": "專案經歷",

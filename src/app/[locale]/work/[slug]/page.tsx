@@ -189,7 +189,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 <Reveal key={ch.c.en.slice(0, 40)} delay={i * 40}>
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12">
                     <div>
-                      <p className="font-mono text-[11px] tracking-[0.12em] text-faint">
+                      <p className="font-mono text-[13px] tracking-[0.12em] text-faint">
                         CHALLENGE
                       </p>
                       <p className="mt-3 text-base leading-relaxed font-medium md:text-lg">
@@ -197,7 +197,7 @@ export default async function CaseStudyPage({ params }: Props) {
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono text-[11px] tracking-[0.12em] text-accent">
+                      <p className="font-mono text-[13px] tracking-[0.12em] text-accent">
                         SOLUTION
                       </p>
                       <p className="mt-3 text-base leading-relaxed text-muted">{ch.s[loc]}</p>
@@ -264,7 +264,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     height={900}
                     className="h-auto w-full rounded-[6px] border border-line-2"
                   />
-                  <figcaption className="mt-3 font-mono text-[11px] tracking-[0.06em] text-muted">
+                  <figcaption className="mt-3 font-mono text-[13px] tracking-[0.06em] text-muted">
                     {s.caption[loc]}
                   </figcaption>
                 </figure>
@@ -302,7 +302,7 @@ export default async function CaseStudyPage({ params }: Props) {
                       className="h-auto w-full min-w-[1100px]"
                     />
                   </a>
-                  <figcaption className="mt-3 font-mono text-[11px] tracking-[0.06em] text-muted">
+                  <figcaption className="mt-3 font-mono text-[13px] tracking-[0.06em] text-muted">
                     {d.caption[loc]}
                   </figcaption>
                 </figure>
@@ -318,7 +318,7 @@ export default async function CaseStudyPage({ params }: Props) {
         className="group mt-24 flex items-center justify-between border-t border-line-2 pt-10"
       >
         <div>
-          <p className="font-mono text-[11px] tracking-[0.12em] text-faint">NEXT</p>
+          <p className="font-mono text-[13px] tracking-[0.12em] text-faint">NEXT</p>
           <p className="mt-2 font-serif text-2xl font-semibold transition-transform duration-200 group-hover:translate-x-1 md:text-3xl">
             {next.title[loc]}
           </p>

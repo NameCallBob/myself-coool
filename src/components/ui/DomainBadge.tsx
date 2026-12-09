@@ -11,7 +11,7 @@ const LABELS: Record<Project['domain'], string> = {
 
 export function DomainBadge({ domain }: { domain: Project['domain'] }) {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-[4px] border border-line-2 px-1.5 py-0.5 align-middle font-mono text-[10px] tracking-[0.08em] text-muted">
+    <span className="inline-flex shrink-0 items-center rounded-[4px] border border-line-2 px-1.5 py-0.5 align-middle font-mono text-[13px] tracking-[0.08em] text-muted">
       {LABELS[domain]}
     </span>
   );

@@ -153,7 +153,7 @@ for (const path of paths) {
     await page.goto(`${ORIGIN}/zh-TW`, { waitUntil: 'load' });
     await page.waitForTimeout(600);
     const before = seen.requests.length;
-    await page.locator('header a[href$="/tools"]').first().click();
+    await page.locator('footer a[href$="/tools"]').first().click();
     await page.waitForURL(/\/tools$/, { timeout: 10_000 });
     await page.waitForTimeout(800);
     const tool = page.locator('a[href*="/tools/"]').first();

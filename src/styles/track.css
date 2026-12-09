@@ -73,7 +73,7 @@
 
 .span-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--fg-faint);
   font-variant-numeric: tabular-nums;

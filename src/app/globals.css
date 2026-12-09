@@ -91,6 +91,7 @@
 
 /* ── Base ─────────────────────────────────── */
 html {
+  font-size: 112.5%; /* 18px root: the old 16px base read small on every page */
   /* Native scrolling only. A smooth-scroll library here would fight
      ScrollTrigger on the home page and costs INP on touch devices. */
   scroll-behavior: auto;
@@ -100,7 +101,7 @@ body {
   background: var(--bg-deep);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -219,7 +220,7 @@ body::after {
   left: -0.35em;
   color: var(--fg-faint);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1;
 }
 

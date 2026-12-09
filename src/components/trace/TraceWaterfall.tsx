@@ -154,7 +154,7 @@ export function TraceWaterfall({ locale }: { locale: string }) {
 
     /* Axis */
     const marks = ticks(v, l);
-    context.font = '11px ui-monospace, monospace';
+    context.font = '13px ui-monospace, monospace';
     context.textBaseline = 'alphabetic';
     for (const mark of marks) {
       const x = Math.round(toX(mark.at, v, width)) + 0.5;
@@ -247,7 +247,7 @@ export function TraceWaterfall({ locale }: { locale: string }) {
          * straight through the bar beside it and both become unreadable.
          */
         const text = span.label[l];
-        context.font = '12px system-ui, -apple-system, "PingFang TC", sans-serif';
+        context.font = '14px system-ui, -apple-system, "PingFang TC", sans-serif';
         const textWidth = context.measureText(text).width;
         const inside = w > textWidth + 16;
         const next = row[indexInRow + 1];

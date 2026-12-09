@@ -65,7 +65,7 @@ export default async function AiPage({ params }: Props) {
           </p>
         </Reveal>
         <div className="mt-10">
-          <div className="hidden grid-cols-[140px_1fr_1fr] gap-8 border-b border-line-2 pb-3 font-mono text-[11px] tracking-[0.12em] text-faint md:grid">
+          <div className="hidden grid-cols-[140px_1fr_1fr] gap-8 border-b border-line-2 pb-3 font-mono text-[13px] tracking-[0.12em] text-faint md:grid">
             <p aria-hidden="true" />
             <p>VIBE CODING</p>
             <p className="text-accent">AGENTIC</p>
@@ -75,13 +75,13 @@ export default async function AiPage({ params }: Props) {
               <div className="grid grid-cols-1 gap-2 border-b border-line-2 py-6 md:grid-cols-[140px_1fr_1fr] md:gap-8">
                 <p className="font-mono text-xs tracking-[0.12em]">{r.label}</p>
                 <p className="text-sm text-muted">
-                  <span className="mr-2 font-mono text-[10px] tracking-[0.1em] text-faint md:hidden">
+                  <span className="mr-2 font-mono text-[13px] tracking-[0.1em] text-faint md:hidden">
                     VIBE
                   </span>
                   {r.vibe[loc]}
                 </p>
                 <p className="text-sm">
-                  <span className="mr-2 font-mono text-[10px] tracking-[0.1em] text-accent md:hidden">
+                  <span className="mr-2 font-mono text-[13px] tracking-[0.1em] text-accent md:hidden">
                     AGENTIC
                   </span>
                   {r.agentic[loc]}
@@ -99,7 +99,7 @@ export default async function AiPage({ params }: Props) {
         </Reveal>
         <figure className="mt-10 rounded-[6px] border border-line-2 bg-surface p-4 md:p-8">
           <AgenticLoopSchematic label={a11y('agenticLoopLabel')} />
-          <figcaption className="mt-3 text-center font-mono text-[11px] tracking-[0.06em] text-faint">
+          <figcaption className="mt-3 text-center font-mono text-[13px] tracking-[0.06em] text-faint">
             {AGENTIC.loop.caption[loc]}
           </figcaption>
         </figure>

@@ -29,7 +29,7 @@
     "workAll": "All projects",
     "rulesTitle": "The rules that stayed",
     "rulesLede": "Not principles read somewhere. Each came from one specific thing, caught in acceptance or in the week before launch. They are written as rules rather than as virtues, because a virtue is not evidence of anything.",
-    "kicker": "2023 — now, built up as an island",
+    "kicker": "Catalogue · 2023 to now",
     "name": "binbin",
     "stance": "The back ends I write are in use right now.",
     "contactTitle": "Say hello",
@@ -60,7 +60,47 @@
         "program": "in program",
         "programDone": "completed"
       }
-    }
+    },
+    "archiveTitle": "The catalogue",
+    "archiveLede": "Each card is a system I built, numbered in the order the work began. Read it as a list, spread it on a time axis to see what ran at once, or look at the colours to see the shape of the work.",
+    "sideCount": "Items",
+    "sideLive": "In use",
+    "sideMaintained": "Maintained",
+    "sideAbout": "About me",
+    "sideIsland": "See it as the block island",
+    "archive": {
+      "viewLabel": "View",
+      "views": {
+        "list": "List",
+        "timeline": "Timeline",
+        "spectrum": "Spectrum"
+      },
+      "search": "Search",
+      "searchPlaceholder": "Name, tech, domain…",
+      "allDomains": "All",
+      "domains": {
+        "fullstack": "Full stack",
+        "backend": "Backend",
+        "frontend": "Frontend",
+        "mobile": "Mobile app",
+        "ai": "AI integration"
+      },
+      "states": {
+        "building": "Building",
+        "maintained": "Maintained",
+        "live": "In use",
+        "done": "Finished",
+        "unrecorded": "End not recorded",
+        "undated": "Undated"
+      },
+      "count": "{shown} of {total}",
+      "empty": "Nothing matches.",
+      "clear": "Clear filters",
+      "present": "now",
+      "unrecorded": "n/a",
+      "undated": "Undated"
+    },
+    "islandKicker": "2023 — now, built up as an island"
   },
   "work": {
     "title": "Projects",

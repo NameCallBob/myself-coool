@@ -21,7 +21,7 @@
 /* ── Part number ──────────────────────────── */
 .inst-no {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--fg-faint);
@@ -103,7 +103,7 @@
 /* ── Flags ────────────────────────────────── */
 .inst-flag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   padding: 0.1rem 0.3rem;
   border: 1px solid var(--border-2);
@@ -161,7 +161,7 @@
   margin-bottom: 0.6rem;
   border-bottom: 1px solid var(--border-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.05em;
   color: var(--fg-faint);
 }
@@ -239,7 +239,7 @@
   background: transparent;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition:
@@ -280,7 +280,7 @@
 .inst-seg > button {
   padding: 0.3rem 0.6rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   background: transparent;
   color: var(--fg-muted);
@@ -308,7 +308,7 @@
   padding-top: 0.5rem;
   border-top: 1px solid var(--border-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.03em;
   color: var(--fg-faint);
   font-variant-numeric: tabular-nums;
@@ -439,7 +439,7 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--fg-faint);
 }

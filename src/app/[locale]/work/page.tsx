@@ -44,7 +44,7 @@ function ProjectRows({
 }) {
   return (
     <div>
-      <div className="hidden grid-cols-[64px_1fr_240px_40px] gap-6 border-b border-line-2 pb-3 font-mono text-[11px] tracking-[0.12em] text-faint md:grid">
+      <div className="hidden grid-cols-[64px_1fr_240px_40px] gap-6 border-b border-line-2 pb-3 font-mono text-[13px] tracking-[0.12em] text-faint md:grid">
         <span>NO.</span>
         <span>PROJECT</span>
         <span>SCOPE</span>

@@ -1,0 +1,429 @@
+/* ─────────────────────────────────────────────
+   Home: the catalogue.
+
+   A sticky index card on the left, the entries on the right. Colour is only
+   used for domain — one hue per kind of work — so a glance at the spectrum
+   reads as the shape of what was built.
+   ───────────────────────────────────────────── */
+
+:root,
+[data-theme='light'] {
+  --d-fullstack: #1a1714;
+  --d-backend: #a31621;
+  --d-frontend: #2a7d7f;
+  --d-mobile: #5a6478;
+  --d-ai: #d9a441;
+  --d-ink: #faf8f4;
+  --d-ai-ink: #1a1714;
+}
+[data-theme='dark'] {
+  --d-fullstack: #ede8df;
+  --d-backend: #e25d5d;
+  --d-frontend: #5fb3b5;
+  --d-mobile: #8a93a6;
+  --d-ai: #d9a441;
+  --d-ink: #12100e;
+  --d-ai-ink: #12100e;
+}
+[data-domain='fullstack'] { --d: var(--d-fullstack); --d-on: var(--d-ink); }
+[data-domain='backend'] { --d: var(--d-backend); --d-on: var(--d-ink); }
+[data-domain='frontend'] { --d: var(--d-frontend); --d-on: var(--d-ink); }
+[data-domain='mobile'] { --d: var(--d-mobile); --d-on: var(--d-ink); }
+[data-domain='ai'] { --d: var(--d-ai); --d-on: var(--d-ai-ink); }
+
+/* ── Page shell ───────────────────────────── */
+.home-shell {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 6rem 1.25rem 5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 980px) {
+  .home-shell {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 4rem;
+    padding-inline: 1.5rem;
+    align-items: start;
+  }
+}
+
+.home-card {
+  border: 1px solid var(--border-3);
+  background: var(--bg-raised);
+  padding: 1.5rem;
+  /* A catalogue card: a red rule under the heading line, like a ruled index card. */
+  background-image: linear-gradient(var(--accent) 0 0);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+@media (min-width: 980px) {
+  .home-card {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+.home-avatar {
+  margin-top: 1.25rem;
+  color: var(--fg);
+}
+.home-card .home-name {
+  margin-top: 1rem;
+  font-size: 2.5rem;
+}
+.home-card .home-stance {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.home-tally {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-3);
+  border-bottom: 1px solid var(--border-3);
+}
+.home-tally > div {
+  padding: 0.75rem 0;
+}
+.home-tally > div + div {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border-2);
+}
+.home-tally dt {
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+.home-tally dd {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.home-card-links {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+}
+.home-card-links a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-card-links a:hover {
+  color: var(--accent);
+}
+
+.home-main {
+  min-width: 0;
+}
+.home-h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.home-main .home-section {
+  margin-top: 5rem;
+}
+.home-timeline {
+  margin-top: 1.5rem;
+}
+.home-timeline .home-figure-note {
+  margin-top: 1.5rem;
+  max-width: 44rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* ── Toolbar ──────────────────────────────── */
+.arc {
+  margin-top: 1.75rem;
+}
+.arc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: end;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--fg);
+}
+.arc-tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+.arc-tabs button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: 1rem;
+  color: var(--fg-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  margin-bottom: -2px;
+  cursor: pointer;
+}
+.arc-tabs button:hover {
+  color: var(--fg);
+}
+.arc-tabs button[aria-selected='true'] {
+  color: var(--fg);
+  font-weight: 600;
+  background: var(--bg-deep);
+  border-color: var(--fg);
+  border-bottom: 2px solid var(--bg-deep);
+}
+.arc-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+}
+.arc-search label {
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+.arc-search input {
+  width: min(16rem, 52vw);
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--fg);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-3);
+  border-radius: 0;
+}
+.arc-search input:focus-visible {
+  outline-offset: 1px;
+}
+
+.arc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.arc-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--border-3);
+  cursor: pointer;
+}
+.arc-filters button i {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--d);
+  border-radius: 50%;
+}
+.arc-filters button:hover {
+  border-color: var(--fg);
+}
+.arc-filters button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg-deep);
+  border-color: var(--fg);
+}
+.arc-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+.arc-empty {
+  margin-top: 2rem;
+  color: var(--fg-muted);
+}
+.arc-empty button {
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── Ledger ───────────────────────────────── */
+.arc-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  padding: 0;
+}
+.arc-card {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  padding: 1.25rem 0.5rem;
+  border-bottom: 1px solid var(--border-2);
+  color: inherit;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  transition: background-color 140ms linear, border-color 140ms linear;
+}
+.arc-card:hover {
+  background: color-mix(in oklab, var(--d) 7%, transparent);
+  border-left-color: var(--d);
+}
+.arc-no {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  -webkit-text-stroke: 1px var(--fg-faint);
+  color: transparent;
+}
+.arc-body {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.arc-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.arc-card:hover .arc-title {
+  text-decoration: underline;
+  text-decoration-color: var(--d);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.arc-line {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+.arc-stack {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-faint);
+}
+.arc-meta {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+}
+@media (min-width: 1120px) {
+  .arc-card {
+    grid-template-columns: 3rem minmax(0, 1fr) 13rem;
+  }
+  .arc-meta {
+    grid-column: 3;
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+}
+.arc-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+}
+.arc-domain i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--d);
+}
+.arc-period {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A rubber stamp, slightly off-square — the one handmade gesture on the card. */
+.arc-stamp {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+.arc-stamp[data-state='live'],
+.arc-stamp[data-state='maintained'],
+.arc-stamp[data-state='building'] {
+  color: var(--accent);
+}
+.arc-card:nth-child(even) .arc-stamp {
+  transform: rotate(1.5deg);
+}
+
+/* ── Spectrum ─────────────────────────────── */
+.arc-spectrum {
+  list-style: none;
+  margin-top: 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.arc-spectrum li {
+  min-width: 11rem;
+}
+.arc-spectrum a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+  min-height: 9.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--d);
+  color: var(--d-on);
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out-expo);
+}
+.arc-spectrum a:hover {
+  transform: translateY(-4px);
+}
+.arc-tile-no {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+.arc-tile-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.arc-tile-meta {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-spectrum a,
+  .arc-card {
+    transition: none;
+  }
+  .arc-spectrum a:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .arc-bar,
+  .arc-filters,
+  .home-card-links {
+    display: none;
+  }
+}
