@@ -32,24 +32,24 @@ export default async function AboutPage({ params }: Props) {
   const loc = locale === 'zh-TW' ? 'zh' : 'en';
 
   return (
-    <div className={`relative z-10 mx-auto max-w-[760px] px-5 pt-32 pb-24 md:px-6 md:pb-32 ${displaySerif.variable}`}>
+    <div className={`relative z-10 mx-auto max-w-[760px] px-5 pt-28 pb-20 md:px-6 md:pb-32 ${displaySerif.variable}`}>
       <ProfileJsonLd locale={locale} />
       <SectionHeading no="01" label="ABOUT" />
       <h1 className="sr-only">{t('title')}</h1>
 
-      <div className="mt-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-10">
-        <Avatar title={t('avatarAlt')} size={128} className="shrink-0 text-fg" />
-        <p className="font-serif text-xl leading-relaxed font-medium md:text-2xl">{t('p1')}</p>
+      <div className="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
+        <Avatar title={t('avatarAlt')} size={96} className="shrink-0 text-fg md:h-32 md:w-32" />
+        <p className="font-serif text-lg leading-relaxed font-medium md:text-2xl">{t('p1')}</p>
       </div>
 
-      <section aria-labelledby={sectionId('02')} className="mt-20 border-t border-line-2 pt-12">
+      <section aria-labelledby={sectionId('02')} className="mt-14 border-t border-line-2 pt-10 md:mt-20 md:pt-12">
         <SectionOpener no="02" label="EXPERIENCE" name={ts('experience')} />
         <ul className="mt-8 space-y-8">
           {EXPERIENCE.map((e) => (
             <li key={e.period + e.role.en} className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
               <p className="font-mono text-xs tracking-[0.1em] text-faint">{e.period}</p>
               <div>
-                <h3 className="font-serif text-lg font-semibold">
+                <h3 className="font-serif text-base font-semibold md:text-lg">
                   {e.role[loc]}
                   <span className="font-sans text-base font-medium text-muted"> — {e.org[loc]}</span>
                 </h3>
@@ -60,12 +60,12 @@ export default async function AboutPage({ params }: Props) {
         </ul>
       </section>
 
-      <section aria-labelledby={sectionId('03')} className="mt-20 border-t border-line-2 pt-12">
+      <section aria-labelledby={sectionId('03')} className="mt-14 border-t border-line-2 pt-10 md:mt-20 md:pt-12">
         <SectionOpener no="03" label="SKILLS" name={ts('skills')} />
         <dl className="mt-8 space-y-6">
           <div className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
             <dt className="font-mono text-xs tracking-[0.1em] text-faint">{t('skillsCore')}</dt>
-            <dd className="font-serif text-lg font-semibold">{SKILLS_CORE.join(' · ')}</dd>
+            <dd className="font-serif text-base font-semibold md:text-lg">{SKILLS_CORE.join(' · ')}</dd>
           </div>
           <div className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
             <dt className="font-mono text-xs tracking-[0.1em] text-faint">{t('skillsUsed')}</dt>
@@ -74,7 +74,7 @@ export default async function AboutPage({ params }: Props) {
         </dl>
       </section>
 
-      <p className="mt-20 flex flex-wrap gap-x-8 gap-y-2 border-t border-line-2 pt-8 font-mono text-sm">
+      <p className="mt-14 flex flex-wrap md:mt-20 gap-x-8 gap-y-2 border-t border-line-2 pt-8 font-mono text-sm">
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <a href={GITHUB_URL} rel="noopener noreferrer">
           github.com/NameCallBob

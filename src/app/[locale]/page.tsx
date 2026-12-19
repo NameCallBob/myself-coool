@@ -48,7 +48,7 @@ export default async function HomePage({ params }: Props) {
     allDomains: arc('allDomains'),
     domains: keys('domains', ['fullstack', 'backend', 'frontend', 'mobile', 'ai'] as const),
     states: keys('states', ['building', 'maintained', 'live', 'done', 'unrecorded', 'undated'] as const),
-    count: arc('count'),
+    count: h.raw('archive.count') as string,
     empty: arc('empty'),
     clear: arc('clear'),
     present: arc('present'),

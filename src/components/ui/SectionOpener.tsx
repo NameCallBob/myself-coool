@@ -51,7 +51,7 @@ export function SectionOpener({
         </Eyebrow>
       </div>
       {title && (
-        <h2 id={id} className="mt-6 font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+        <h2 id={id} className="mt-4 font-serif text-2xl font-semibold tracking-tight md:mt-6 md:text-4xl">
           {title}
         </h2>
       )}

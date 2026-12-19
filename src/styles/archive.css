@@ -35,7 +35,7 @@
   z-index: 10;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 5.5rem 1.25rem 5rem;
+  padding: 4.5rem 1rem 3.5rem;
 }
 @media (min-width: 768px) {
   .hm {
@@ -52,7 +52,8 @@
   margin-top: 0.5rem;
   margin-left: -0.04em;
   font-family: var(--font-archivo), var(--font-sans);
-  font-size: clamp(5.5rem, 32.5vw, 30rem);
+  font-size: clamp(3.5rem, 20vw, 13rem);
+  overflow-wrap: anywhere;
   font-weight: 900;
   line-height: 0.82;
   letter-spacing: -0.06em;
@@ -64,8 +65,8 @@
   display: grid;
   gap: 1.75rem 2.5rem;
   align-items: end;
-  border-top: 3px solid var(--fg);
-  padding-top: 1.5rem;
+  border-top: 2px solid var(--fg);
+  padding-top: 1.25rem;
 }
 @media (min-width: 900px) {
   .hm-intro {
@@ -78,7 +79,8 @@
 }
 .hm-tally {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
 }
 .hm-tally dt {
   font-size: 0.9375rem;
@@ -86,7 +88,7 @@
 }
 .hm-tally dd {
   font-family: var(--font-archivo), var(--font-sans);
-  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -98,7 +100,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 2rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 .hm-links a {
   padding: 0.5rem 0;
@@ -114,11 +116,11 @@
 }
 
 .home-main {
-  margin-top: 5rem;
+  margin-top: 3rem;
   min-width: 0;
 }
 .home-h2 {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -127,9 +129,9 @@
   max-width: 44rem;
 }
 .home-main .home-section {
-  margin-top: 6rem;
-  border-top: 3px solid var(--fg);
-  padding-top: 1.5rem;
+  margin-top: 4rem;
+  border-top: 2px solid var(--fg);
+  padding-top: 1.25rem;
 }
 .home-timeline {
   margin-top: 1.5rem;
@@ -143,7 +145,7 @@
   letter-spacing: 0;
 }
 .home-principle {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
@@ -161,11 +163,12 @@
 .arc-tabs {
   display: flex;
   border: 2px solid var(--fg);
+  max-width: 100%;
 }
 .arc-tabs button {
-  min-height: 3rem;
-  padding: 0 1.4rem;
-  font-size: 1.0625rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--fg);
   background: transparent;
@@ -185,17 +188,20 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
+  flex: 1 1 14rem;
 }
 .arc-search label {
   font-size: 0.9375rem;
   color: var(--fg-muted);
 }
 .arc-search input {
-  width: min(18rem, 60vw);
-  min-height: 3rem;
-  padding: 0 0.9rem;
+  width: min(16rem, 100%);
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--fg);
   background: transparent;
   border: 2px solid var(--fg);
@@ -261,16 +267,17 @@
 /* ── Ledger ───────────────────────────────── */
 .arc-list {
   list-style: none;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   padding: 0;
-  border-top: 3px solid var(--fg);
+  border-top: 2px solid var(--fg);
 }
 .arc-card {
   display: grid;
   gap: 0.6rem 1.5rem;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  padding: 1.5rem 0.75rem;
-  border-bottom: 2px solid var(--border-2);
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--border-2);
   color: inherit;
   text-decoration: none;
   transition: background-color 120ms linear, color 120ms linear;
@@ -283,9 +290,9 @@
 }
 .arc-no {
   font-family: var(--font-mono);
-  font-size: 1.125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 2.2;
+  line-height: 1.9;
   color: var(--fg-muted);
 }
 .arc-body {
@@ -295,21 +302,22 @@
 }
 .arc-title {
   font-family: var(--font-archivo), var(--font-sans);
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 .arc-line {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--fg-muted);
   max-width: 62ch;
 }
 .arc-stack {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
   color: var(--fg-faint);
 }
 .arc-card:hover .arc-no,
@@ -330,7 +338,7 @@
   gap: 0.5rem 1.25rem;
   font-size: 1rem;
 }
-@media (min-width: 1100px) {
+@media (min-width: 768px) {
   .arc-card {
     grid-template-columns: 3.25rem minmax(0, 1fr) 13rem;
   }
@@ -397,21 +405,22 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0;
-  border-top: 3px solid var(--fg);
-  border-left: 3px solid var(--fg);
+  border-top: 2px solid var(--fg);
+  border-left: 2px solid var(--fg);
 }
 .arc-spectrum li {
-  min-width: 12rem;
-  border-right: 3px solid var(--fg);
-  border-bottom: 3px solid var(--fg);
+  flex: 1 1 10rem;
+  min-width: 0;
+  border-right: 2px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
 }
 .arc-spectrum a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.25rem;
   height: 100%;
-  min-height: 12rem;
+  min-height: 8rem;
   padding: 1rem 1.1rem;
   background: var(--d);
   color: var(--d-on);
@@ -428,7 +437,7 @@
 }
 .arc-tile-title {
   font-family: var(--font-archivo), var(--font-sans);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.015em;

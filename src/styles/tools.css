@@ -98,6 +98,51 @@
   .inst-leader {
     display: none;
   }
+  /* 100 rows each carrying a blurb is a wall of text on a phone; the
+     blurb stays in the DOM (SEO) but is shown only from tablet up. */
+  .inst-row-blurb {
+    display: none;
+  }
+  .inst-row {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  .inst-drawer + .inst-drawer {
+    margin-top: 1.75rem;
+  }
+  .inst-drawer-head {
+    flex-wrap: wrap;
+  }
+  .inst-drawer-head > p {
+    flex-basis: 100%;
+  }
+  .inst-seg {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .inst-seg > button {
+    min-height: 2.25rem;
+    min-width: 2.25rem;
+  }
+  .inst-btn {
+    min-height: 2.25rem;
+  }
+  .inst-area,
+  .inst-out {
+    min-height: 7rem;
+  }
+  .inst-readout {
+    gap: 0 0.75rem;
+  }
+  .inst-readout > div {
+    white-space: normal;
+  }
+  .inst-banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+    flex-wrap: wrap;
+  }
 }
 
 /* ── Flags ────────────────────────────────── */
@@ -193,9 +238,16 @@
   border-radius: 2px;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: max(0.8125rem, 16px);
   line-height: 1.6;
   padding: 0.5rem 0.6rem;
+}
+@media (min-width: 641px) {
+  .inst-input,
+  .inst-area,
+  .inst-select {
+    font-size: 0.8125rem;
+  }
 }
 .inst-area {
   min-height: 9rem;

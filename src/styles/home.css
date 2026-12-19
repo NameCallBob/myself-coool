@@ -12,7 +12,7 @@
   z-index: 10;
   margin: 0 auto;
   max-width: 1200px;
-  padding: 8rem 1.25rem 6rem;
+  padding: 6rem 1rem 4rem;
 }
 @media (min-width: 768px) {
   .home-wrap {
@@ -36,7 +36,7 @@
 }
 
 .home-section {
-  margin-top: 6rem;
+  margin-top: 4rem;
   border-top: 1px solid var(--border-3);
   padding-top: 1.25rem;
 }

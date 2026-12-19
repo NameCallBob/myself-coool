@@ -286,6 +286,10 @@
 /* ── Phones: one column — name, island, clock, scrubber ── */
 
 @media (max-width: 767px) {
+  .isl .home-name {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    margin-top: 0.75rem;
+  }
   .isl {
     height: auto;
     display: flex;
@@ -307,7 +311,8 @@
     height: 0;
   }
   .isl[data-status='ready'] .isl-canvas {
-    height: 54svh;
+    height: 46svh;
+    max-height: 26rem;
   }
   .isl-hud {
     order: 3;

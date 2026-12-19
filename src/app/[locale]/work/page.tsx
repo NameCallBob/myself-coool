@@ -54,13 +54,13 @@ function ProjectRows({
         <Reveal key={p.slug} delay={i * 40}>
           <Link
             href={`/work/${p.slug}`}
-            className="group grid grid-cols-1 gap-2 border-b border-line-2 py-7 transition-colors duration-200 hover:bg-surface md:grid-cols-[64px_1fr_240px_40px] md:items-center md:gap-6"
+            className="group grid grid-cols-1 gap-2 border-b border-line-2 py-5 md:py-7 transition-colors duration-200 hover:bg-surface md:grid-cols-[64px_1fr_240px_40px] md:items-center md:gap-6"
           >
             <span className="tabular font-mono text-xs text-accent">
               {String(i + 1).padStart(2, '0')}
             </span>
             <div>
-              <h3 className="flex flex-wrap items-center gap-3 font-serif text-xl font-semibold transition-transform duration-200 group-hover:translate-x-1 md:text-2xl">
+              <h3 className="flex flex-wrap items-center gap-3 font-serif text-lg font-semibold transition-transform duration-200 group-hover:translate-x-1 md:text-2xl">
                 {p.title[loc]}
                 <DomainBadge domain={p.domain} />
               </h3>
@@ -98,26 +98,26 @@ export default async function WorkPage({ params }: Props) {
   const extent = timeExtent(buildTimeline(BUILT_AT));
 
   return (
-    <div className={`relative z-10 mx-auto max-w-[1200px] px-5 pt-32 pb-24 md:px-6 md:pb-32 ${displaySerif.variable}`}>
+    <div className={`relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-16 md:px-6 md:pt-32 md:pb-32 ${displaySerif.variable}`}>
       <SectionHeading no="00" label="PROJECT EXPERIENCE" />
-      <h1 className="mt-6 font-serif text-4xl font-semibold tracking-tight md:text-6xl">
+      <h1 className="mt-5 font-serif text-[clamp(1.875rem,7vw,3.25rem)] font-semibold tracking-tight">
         {t('title')}
       </h1>
       <p className="mt-6 max-w-[46ch] text-base text-muted md:text-lg">{t('description')}</p>
 
       {/* 公開專案 */}
-      <section aria-labelledby={sectionId('01')} className="tick mt-20 border-t border-line-2 pt-14">
+      <section aria-labelledby={sectionId('01')} className="tick mt-12 border-t border-line-2 pt-10 md:mt-20 md:pt-14">
         <Reveal>
           <SectionOpener no="01" label="PUBLIC" title={t('publicLabel')} />
           <p className="mt-3 max-w-[52ch] text-sm text-muted">{t('publicNote')}</p>
         </Reveal>
-        <div className="mt-10">
+        <div className="mt-6 md:mt-10">
           <ProjectRows projects={publicProjects} loc={loc} extent={extent} now={BUILT_AT} />
         </div>
       </section>
 
       {/* 公司內部專案 */}
-      <section aria-labelledby={sectionId('02')} className="tick mt-20 border-t border-line-2 pt-14">
+      <section aria-labelledby={sectionId('02')} className="tick mt-12 border-t border-line-2 pt-10 md:mt-20 md:pt-14">
         <Reveal>
           <SectionOpener
             no="02"
@@ -131,7 +131,7 @@ export default async function WorkPage({ params }: Props) {
           />
           <p className="mt-3 max-w-[52ch] text-sm text-muted">{t('internalNote')}</p>
         </Reveal>
-        <div className="mt-10">
+        <div className="mt-6 md:mt-10">
           <ProjectRows projects={internalProjects} loc={loc} extent={extent} now={BUILT_AT} />
         </div>
       </section>
