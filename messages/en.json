@@ -1,7 +1,6 @@
 {
   "nav": {
     "work": "Projects",
-    "ai": "Agentic Engineering",
     "about": "About",
     "contact": "Contact",
     "menuOpen": "Open menu",
@@ -17,8 +16,7 @@
   "a11y": {
     "skipToContent": "Skip to main content",
     "toggleTheme": "Toggle color theme",
-    "switchLocale": "切換為中文",
-    "agenticLoopLabel": "Agentic development loop diagram: spec and context feed the agent; output passes tests, E2E, accessibility and performance verification, failures return to the agent, and a human review gate stands before commit"
+    "switchLocale": "切換為中文"
   },
   "home": {
     "traceTitle": "What was running at the same time",
@@ -31,7 +29,6 @@
     "rulesLede": "Not principles read somewhere. Each came from one specific thing, caught in acceptance or in the week before launch. They are written as rules rather than as virtues, because a virtue is not evidence of anything.",
     "kicker": "Catalogue · 2023 to now",
     "name": "binbin",
-    "stance": "The back ends I write are in use right now.",
     "contactTitle": "Say hello",
     "liveStorefront": "storefront",
     "liveAlumni": "live on the university domain",
@@ -63,9 +60,8 @@
     },
     "archiveTitle": "The catalogue",
     "archiveLede": "Each card is a system I built, numbered in the order the work began. Read it as a list, spread it on a time axis to see what ran at once, or look at the colours to see the shape of the work.",
-    "sideCount": "Items",
-    "sideLive": "In use",
-    "sideMaintained": "Maintained",
+    "sideCount": "Projects",
+    "sideLive": "Still online",
     "sideAbout": "About me",
     "sideIsland": "See it as the block island",
     "archive": {
@@ -114,7 +110,6 @@
   "meta": {
     "home": "Full-stack developer building an AI nail platform and a multi-tenant HRIS at Manience Inc., and independently running two systems in production at NKUST.",
     "work": "Project experience: public campus systems and internal commercial work, each broken down by problem, architecture and trade-offs.",
-    "ai": "From vibe coding to agentic engineering: spec-first, controlled context, verification loops and human review — evidenced by this site and two campus systems in production.",
     "about": "A student independently shipping production systems — experience, timeline and stack.",
     "tools": "The small tools work throws up — convert a format, hash a file, read a JWT — built to run entirely in the browser. No upload, no connection, no logging. Works offline."
   },
@@ -130,15 +125,16 @@
   },
   "about": {
     "title": "About",
-    "p1": "I'm binbin — still a student, and since June 2025 a full-stack developer at Manience Inc., where I build the AI nail platform and the dozens of Django microservices behind it.",
-    "p2": "During acceptance on the HR system I found that the payroll API cached without the user in the key — inside one TTL window an employee would hit an admin’s cached response and see company-wide salaries. It threw no error, it was not slow, the tests were green. That is when I started believing that cache design is authorization design.",
+    "p1": "I'm binbin, a full-stack developer. Still a student; from June 2025 to December 2026 I worked at Manience Inc. on the AI nail platform.",
     "experienceLabel": "EXPERIENCE",
     "avatarAlt": "Line portrait of binbin — heavy fringe, thin square glasses",
-    "avatarNote": "Every plate on this wall is something that actually happened in one of my repos. Refresh for a different set."
+    "skillsCore": "Core",
+    "skillsUsed": "Also used"
   },
   "sections": {
     "selectedProjects": "Selected projects",
     "experience": "Experience",
+    "skills": "Skills",
     "principles": "Engineering principles",
     "contact": "Contact",
     "theLoop": "The loop",

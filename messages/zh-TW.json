@@ -1,7 +1,6 @@
 {
   "nav": {
     "work": "專案經歷",
-    "ai": "Agentic 工程",
     "about": "關於",
     "contact": "聯絡我",
     "menuOpen": "開啟選單",
@@ -17,8 +16,7 @@
   "a11y": {
     "skipToContent": "跳至主要內容",
     "toggleTheme": "切換深淺主題",
-    "switchLocale": "Switch to English",
-    "agenticLoopLabel": "Agentic 開發迴圈示意圖:規格與上下文進入 agent,產出經過測試、E2E、無障礙與效能驗證,失敗退回 agent 重做,通過後由人工審核把關才 commit"
+    "switchLocale": "Switch to English"
   },
   "home": {
     "traceTitle": "同時在跑的東西",
@@ -31,7 +29,6 @@
     "rulesLede": "這三條不是讀來的原則,每一條都來自一件具體的事——在驗收或上線前被攔下來的東西。它們寫成規則,不是寫成美德,因為美德不構成證據。",
     "kicker": "館藏目錄 · 2023 至今",
     "name": "binbin",
-    "stance": "我寫的後端,現在有人在用。",
     "contactTitle": "歡迎來信",
     "liveStorefront": "電商前台",
     "liveAlumni": "校方網域營運中",
@@ -63,9 +60,8 @@
     },
     "archiveTitle": "目錄",
     "archiveLede": "每張卡片是一個做過的系統,編號依開工順序。可以當清單翻、攤成時間軸看哪些同時在跑,或依領域的顏色看工作的形狀。",
-    "sideCount": "館藏",
-    "sideLive": "營運中",
-    "sideMaintained": "維護中",
+    "sideCount": "專案",
+    "sideLive": "仍在線上",
     "sideAbout": "關於我",
     "sideIsland": "用方塊島看一遍",
     "archive": {
@@ -114,7 +110,6 @@
   "meta": {
     "home": "全端工程師。在日秀美學開發 AI 美甲平台與多租戶人資系統,並獨立維運兩個在高雄科技大學使用中的系統。",
     "work": "專案經歷:公開的校園系統與公司內部商業專案,以同一套格式拆解問題、架構與取捨。",
-    "ai": "從 vibe coding 到 agentic engineering:規格先行、受控上下文、驗證迴圈與人工審核,以本網站與兩個校園生產系統為實證。",
     "about": "在學學生,同時獨立開發多個生產系統——經歷、時間軸與技術棧。",
     "tools": "工作上臨時要轉格式、算雜湊、看 JWT 的那些小工具,自己做一套:全部在瀏覽器裡算完,不上傳、不連線、不記錄,可離線使用。"
   },
@@ -130,15 +125,16 @@
   },
   "about": {
     "title": "關於",
-    "p1": "我是 binbin。目前還在學,2025 年 6 月起於日秀美學股份有限公司擔任全端開發——負責 AI 美甲平台,以及支撐它的數十個 Django 微服務。",
-    "p2": "人資系統驗收時我發現,薪資 API 的快取鍵沒有帶使用者身分——同一個 TTL 窗內,一般員工會命中管理員的快取,看到全公司薪資。它不報錯、不變慢、測試也全綠。那次之後我才真的相信:快取設計就是權限設計。",
+    "p1": "我是 binbin,全端開發。目前還在學;2025 年 6 月至 2026 年 12 月於日秀美學擔任全端開發,負責 AI 美甲平台。",
     "experienceLabel": "EXPERIENCE",
     "avatarAlt": "binbin 的線稿頭像:短瀏海、方形細框眼鏡",
-    "avatarNote": "牆上掛的每一格,都是我某個 repo 裡真的發生過的事。每次重新整理會換一批。"
+    "skillsCore": "主力",
+    "skillsUsed": "用過"
   },
   "sections": {
     "selectedProjects": "精選專案",
     "experience": "經歷",
+    "skills": "技術",
     "principles": "工程原則",
     "contact": "聯絡方式",
     "theLoop": "工作迴圈",

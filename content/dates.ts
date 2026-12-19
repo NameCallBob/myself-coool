@@ -53,10 +53,6 @@ export const CONTENT_DATES: Record<string, ContentDate> = {
     published: '2026-07-17',
     updated: '2026-09-12'
   },
-  'ai-workflow': {
-    published: '2026-07-16',
-    updated: '2026-07-21'
-  },
   ecobao: {
     published: '2026-07-21',
     updated: '2026-08-29'
@@ -80,6 +76,5 @@ export const ROUTE_DATES: Record<string, string> = {
   '': '2026-09-12',
   '/work': '2026-09-12',
   '/about': '2026-09-12',
-  '/ai': '2026-09-12',
   '/tools': '2026-09-12'
 };

@@ -55,7 +55,6 @@ export default async function IslandPage({ params }: Props) {
         <h1 id="isl-name" className="home-name">
           {h('name')}
         </h1>
-        <p className="home-stance">{h('stance')}</p>
       </IslandStage>
     </div>
   );

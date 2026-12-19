@@ -9,7 +9,6 @@ import { CONTACT_EMAIL } from '../../../content/site';
 
 const LINKS = [
   { href: '/work', key: 'work' },
-  { href: '/ai', key: 'ai' },
   { href: '/about', key: 'about' },
 ] as const;
 

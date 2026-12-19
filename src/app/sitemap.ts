@@ -23,7 +23,6 @@ function paths(): { path: string; lastModified: string }[] {
       path: `/work/${p.slug}`,
       lastModified: CONTENT_DATES[p.slug].updated,
     })),
-    { path: '/ai', lastModified: ROUTE_DATES['/ai'] },
     { path: '/about', lastModified: ROUTE_DATES['/about'] },
     { path: '/tools', lastModified: ROUTE_DATES['/tools'] },
     // Tool pages share the section's date: they ship in batches, and a

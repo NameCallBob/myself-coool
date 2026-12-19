@@ -57,10 +57,6 @@
 .isl-hero .home-name {
   margin-top: 1rem;
 }
-.isl-hero .home-stance {
-  margin-top: 1rem;
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
-}
 
 /* ── Clock ─────────────────────────────── */
 

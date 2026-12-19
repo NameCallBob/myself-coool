@@ -273,7 +273,7 @@ body::after {
  *
  * `.reveal` starts at `opacity: 0` and is turned on by an IntersectionObserver
  * as the reader scrolls. Printing never scrolls, so without this a printed
- * copy of /ai loses 23 of its 26 blocks and a case study prints as a headline
+ * copy of a long page loses most of its blocks and a case study prints as a headline
  * over blank pages — and saving a portfolio page to PDF is a thing people
  * actually do. Everything that animates in is forced to its finished state.
  */

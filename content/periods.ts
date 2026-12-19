@@ -183,6 +183,4 @@ export const REWORK_PERIODS: Record<string, Period> = {
 export const UNDATED = [
   // No date is stated anywhere in its case study.
   'hris-saas',
-  // Not a project with a start and an end — it is how the other work is done.
-  'ai-workflow',
 ] as const;

@@ -36,7 +36,6 @@ export default async function HomePage({ params }: Props) {
   const entries = archiveEntries(BUILT_AT);
   const figures = figuresFor(BUILT_AT);
   const live = entries.filter((e) => e.state === 'live' || e.state === 'maintained').length;
-  const maintained = entries.filter((e) => e.state === 'maintained').length;
 
   const arc = (key: string) => h(`archive.${key}`);
   const keys = <K extends string>(group: string, list: readonly K[]) =>
@@ -75,7 +74,6 @@ export default async function HomePage({ params }: Props) {
         </p>
         <h1 className="hm-wordmark">{h('name')}</h1>
         <div className="hm-intro">
-          <p className="hm-stance">{h('stance')}</p>
           <Avatar size={112} title={about('avatarAlt')} className="hm-avatar" />
           <dl className="hm-tally">
             <div>
@@ -85,10 +83,6 @@ export default async function HomePage({ params }: Props) {
             <div>
               <dt>{h('sideLive')}</dt>
               <dd>{live}</dd>
-            </div>
-            <div>
-              <dt>{h('sideMaintained')}</dt>
-              <dd>{maintained}</dd>
             </div>
           </dl>
         </div>

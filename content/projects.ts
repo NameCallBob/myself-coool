@@ -1620,19 +1620,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'ai-workflow',
-    domain: 'ai',
-    visibility: 'internal',
-    title: { zh: 'Agentic 開發工作流', en: 'Agentic Development Workflow' },
-    oneLiner: {
-      zh: '從 vibe coding 到 agentic:規格驅動、驗證迴圈與人工審核構成的 AI 開發流程。',
-      en: 'From vibe coding to agentic — a spec-driven AI development loop with verification gates and human review.',
-    },
-    scope: { zh: 'Spec × Verify × Review', en: 'Spec × Verify × Review' },
-    stack: ['AI AGENTS', 'SPEC-DRIVEN', 'VERIFICATION'],
-    featured: false,
-  },
-  {
     slug: 'ecobao',
     domain: 'fullstack',
     visibility: 'public',
