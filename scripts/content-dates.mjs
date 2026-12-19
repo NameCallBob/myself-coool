@@ -84,7 +84,6 @@ const ROUTE_SOURCES = {
     'messages',
     'src/app/[locale]/about/page.tsx',
   ],
-  '/ai': ['content/agentic.ts', 'messages', 'src/app/[locale]/ai/page.tsx'],
   // The bench moves as a whole: the registry, the prose, the shared kit and
   // the routes. A single tool changing is a change to /tools.
   '/tools': [

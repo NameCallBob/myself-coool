@@ -89,7 +89,7 @@ const isBench = (path) => /\/tools(\/|$)/.test(path);
 
 /* ── Page checks ──────────────────────────── */
 
-const brand = ['/zh-TW', '/en', '/zh-TW/work', '/zh-TW/about', '/zh-TW/ai'];
+const brand = ['/zh-TW', '/en', '/zh-TW/work', '/zh-TW/about'];
 const bench = ['/zh-TW/tools', '/en/tools', '/zh-TW/tools/settings'];
 const tools = (ALL ? BUILT_TOOLS : BUILT_TOOLS.slice(0, 12)).map((slug) => `/zh-TW/tools/${slug}`);
 const paths = [...brand, ...bench, ...tools];
