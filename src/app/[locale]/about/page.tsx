@@ -39,7 +39,10 @@ export default async function AboutPage({ params }: Props) {
 
       <div className="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
         <Avatar title={t('avatarAlt')} size={96} className="shrink-0 text-fg md:h-32 md:w-32" />
-        <p className="font-serif text-lg leading-relaxed font-medium md:text-2xl">{t('p1')}</p>
+        <div>
+          <p className="font-serif text-lg leading-relaxed font-medium md:text-2xl">{t('p1')}</p>
+          <p className="mt-4 font-mono text-sm text-muted">{t('status')}</p>
+        </div>
       </div>
 
       <section aria-labelledby={sectionId('02')} className="mt-14 border-t border-line-2 pt-10 md:mt-20 md:pt-12">

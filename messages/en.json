@@ -27,7 +27,7 @@
     "workAll": "All projects",
     "rulesTitle": "The rules that stayed",
     "rulesLede": "Not principles read somewhere. Each came from one specific thing, caught in acceptance or in the week before launch. They are written as rules rather than as virtues, because a virtue is not evidence of anything.",
-    "kicker": "Catalogue · 2023 to now",
+    "kicker": "2023 to now",
     "name": "binbin",
     "contactTitle": "Say hello",
     "liveStorefront": "storefront",
@@ -58,7 +58,7 @@
         "programDone": "completed"
       }
     },
-    "archiveTitle": "The catalogue",
+    "archiveTitle": "Projects",
     "archiveLede": "Each card is a system I built, numbered in the order the work began. Read it as a list, spread it on a time axis to see what ran at once, or look at the colours to see the shape of the work.",
     "sideCount": "Projects",
     "sideLive": "Still online",
@@ -108,9 +108,9 @@
     "metricPending": "metrics pending"
   },
   "meta": {
-    "home": "Full-stack developer building an AI nail platform and a multi-tenant HRIS at Manience Inc., and independently running two systems in production at NKUST.",
+    "home": "Full-stack developer. Built an AI nail platform and a multi-tenant HRIS at Manience Inc., and independently runs two systems in production at NKUST.",
     "work": "Project experience: public campus systems and internal commercial work, each broken down by problem, architecture and trade-offs.",
-    "about": "A student independently shipping production systems — experience, timeline and stack.",
+    "about": "Full-stack developer — experience and skills: an AI nail platform, a multi-tenant HRIS and two campus production systems.",
     "tools": "The small tools work throws up — convert a format, hash a file, read a JWT — built to run entirely in the browser. No upload, no connection, no logging. Works offline."
   },
   "case": {
@@ -125,7 +125,8 @@
   },
   "about": {
     "title": "About",
-    "p1": "I'm binbin, a full-stack developer. Still a student; from June 2025 to December 2026 I worked at Manience Inc. on the AI nail platform.",
+    "p1": "I'm binbin, a full-stack developer.",
+    "status": "Resting for now — open to being contacted.",
     "experienceLabel": "EXPERIENCE",
     "avatarAlt": "Line portrait of binbin — heavy fringe, thin square glasses",
     "skillsCore": "Core",

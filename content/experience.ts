@@ -26,11 +26,11 @@ export const EXPERIENCE: Experience[] = [
       zh: '國立高雄科技大學 智慧商務系',
       en: 'NKUST — Dept. of Intelligent Commerce',
     },
-    role: { zh: '在學學生', en: 'Undergraduate student' },
+    role: { zh: '休學中', en: 'On leave of absence' },
     period: '— PRESENT',
     summary: {
-      zh: '一邊完成學業,一邊建造實際上線的校內系統。',
-      en: 'Finishing my degree while shipping systems that run in production on campus.',
+      zh: '就學期間建造實際上線的校內系統。',
+      en: 'Built the systems that run in production on campus while studying.',
     },
   },
   {

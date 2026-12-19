@@ -70,7 +70,7 @@ export default async function HomePage({ params }: Props) {
     <div className="hm">
       <header className="hm-top">
         <p className="hm-kicker">
-          {h('kicker')} · {entries.length}
+          {h('kicker')}
         </p>
         <h1 className="hm-wordmark">{h('name')}</h1>
         <div className="hm-intro">

@@ -19,7 +19,6 @@ const PERSON = {
   email: `mailto:${CONTACT_EMAIL}`,
   jobTitle: 'Full-Stack Developer',
   sameAs: [GITHUB_URL],
-  worksFor: { '@type': 'Organization', name: 'Manience Inc.' },
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'National Kaohsiung University of Science and Technology',
