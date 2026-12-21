@@ -1,13 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SectionOpener, sectionId } from '@/components/ui/SectionOpener';
+import { Link } from '@/i18n/navigation';
 import { ProfileJsonLd } from '@/lib/jsonld';
 import { alternatesFor, ogFor, robotsFor } from '@/lib/seo';
 import { CONTACT_EMAIL, GITHUB_URL } from '../../../../content/site';
-import { SKILLS_CORE, SKILLS_USED } from '../../../../content/skills';
 import { EXPERIENCE } from '../../../../content/experience';
+import { PROJECTS } from '../../../../content/projects';
 import { Avatar } from '@/components/ui/Avatar';
-import { displaySerif } from '@/lib/fonts';
+import { TechList } from '@/components/ui/TechIcon';
+import { Reveal } from '@/components/motion/Reveal';
+import '@/styles/about.css';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -24,65 +25,137 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
+type Service = { title: string; points: string[]; tech: string };
+
+/**
+ * About — hero, what I do, selected projects, experience, contact.
+ * Projects are the ones flagged `featured` that have a screenshot to show.
+ */
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'about' });
-  const ts = await getTranslations({ locale, namespace: 'sections' });
-  const loc = locale === 'zh-TW' ? 'zh' : 'en';
+  const l = locale === 'zh-TW' ? 'zh' : 'en';
+  const services = t.raw('services') as Service[];
+
+  const featured = PROJECTS.filter((p) => p.featured && p.screenshots && p.screenshots.length > 0).slice(0, 5);
 
   return (
-    <div className={`relative z-10 mx-auto max-w-[760px] px-5 pt-28 pb-20 md:px-6 md:pb-32 ${displaySerif.variable}`}>
+    <div className="ab">
       <ProfileJsonLd locale={locale} />
-      <SectionHeading no="01" label="ABOUT" />
-      <h1 className="sr-only">{t('title')}</h1>
 
-      <div className="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
-        <Avatar title={t('avatarAlt')} size={96} className="shrink-0 text-fg md:h-32 md:w-32" />
-        <div>
-          <p className="font-serif text-lg leading-relaxed font-medium md:text-2xl">{t('p1')}</p>
-          <p className="mt-4 font-mono text-sm text-muted">{t('status')}</p>
+      <header className="ab-hero">
+        <div className="ab-hero-text">
+          <p className="ab-kicker">{t('kicker')}</p>
+          <h1 className="ab-name">{t('headline')}</h1>
+          <p className="ab-lead">{t('lead')}</p>
+          <p className="ab-status">
+            <span className="ab-dot" aria-hidden />
+            {t('status')}
+          </p>
+          <div className="ab-actions">
+            <a className="ab-btn ab-btn-primary" href="#ab-contact">
+              {t('contactTitle')}
+            </a>
+            <Link className="ab-btn" href="/">
+              {t('ctaWork')} →
+            </Link>
+          </div>
         </div>
-      </div>
+        <Avatar title={t('avatarAlt')} size={200} className="ab-avatar" />
+      </header>
 
-      <section aria-labelledby={sectionId('02')} className="mt-14 border-t border-line-2 pt-10 md:mt-20 md:pt-12">
-        <SectionOpener no="02" label="EXPERIENCE" name={ts('experience')} />
-        <ul className="mt-8 space-y-8">
+      <section className="ab-section" aria-labelledby="ab-services">
+        <h2 id="ab-services" className="ab-h2">
+          <span>01</span> {t('servicesTitle')}
+        </h2>
+        <div className="ab-cards">
+          {services.map((s, i) => (
+            <Reveal key={s.title} delay={i * 80}>
+              <article className="ab-card">
+                <h3>{s.title}</h3>
+                <ul>
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <p className="ab-card-tech">{s.tech}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="ab-section" aria-labelledby="ab-projects">
+        <h2 id="ab-projects" className="ab-h2">
+          <span>02</span> {t('projectsTitle')}
+        </h2>
+        <p className="ab-sub">{t('projectsLede')}</p>
+        <div className="ab-projects">
+          {featured.map((p) => {
+            const shot = p.screenshots![0];
+            return (
+              <Reveal key={p.slug}>
+                <article className="ab-project">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={shot.src} alt={shot.alt[l]} loading="lazy" className="ab-shot" />
+                  <div className="ab-project-body">
+                    <h3>{p.title[l]}</h3>
+                    <p>{p.oneLiner[l]}</p>
+                    <TechList stack={p.stack.slice(0, 6)} l={l} className="ab-tags" />
+                    <div className="ab-project-links">
+                      {p.caseStudy && (
+                        <Link className="ab-btn ab-btn-primary" href={`/work/${p.slug}`}>
+                          {t('viewCase')} →
+                        </Link>
+                      )}
+                      {p.links?.live && (
+                        <a className="ab-btn" href={p.links.live} rel="noopener noreferrer">
+                          {t('viewLive')} ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+        <Link className="ab-more" href="/">
+          {t('allProjects')}
+        </Link>
+      </section>
+
+      <section className="ab-section" aria-labelledby="ab-exp">
+        <h2 id="ab-exp" className="ab-h2">
+          <span>03</span> {t('experienceTitle')}
+        </h2>
+        <ol className="ab-timeline">
           {EXPERIENCE.map((e) => (
-            <li key={e.period + e.role.en} className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
-              <p className="font-mono text-xs tracking-[0.1em] text-faint">{e.period}</p>
-              <div>
-                <h3 className="font-serif text-base font-semibold md:text-lg">
-                  {e.role[loc]}
-                  <span className="font-sans text-base font-medium text-muted"> — {e.org[loc]}</span>
-                </h3>
-                <p className="mt-1 text-sm text-muted md:text-base">{e.summary[loc]}</p>
-              </div>
+            <li key={e.period + e.role.en}>
+              <p className="ab-period">{e.period}</p>
+              <h3>{e.role[l]}</h3>
+              <p className="ab-org">{e.org[l]}</p>
+              <p className="ab-desc">{e.summary[l]}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
-      <section aria-labelledby={sectionId('03')} className="mt-14 border-t border-line-2 pt-10 md:mt-20 md:pt-12">
-        <SectionOpener no="03" label="SKILLS" name={ts('skills')} />
-        <dl className="mt-8 space-y-6">
-          <div className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
-            <dt className="font-mono text-xs tracking-[0.1em] text-faint">{t('skillsCore')}</dt>
-            <dd className="font-serif text-base font-semibold md:text-lg">{SKILLS_CORE.join(' · ')}</dd>
-          </div>
-          <div className="grid grid-cols-1 gap-1 md:grid-cols-[170px_1fr] md:gap-8">
-            <dt className="font-mono text-xs tracking-[0.1em] text-faint">{t('skillsUsed')}</dt>
-            <dd className="text-sm text-muted md:text-base">{SKILLS_USED.join(' · ')}</dd>
-          </div>
-        </dl>
+      <section id="ab-contact" className="ab-section ab-contact" aria-labelledby="ab-contact-h">
+        <h2 id="ab-contact-h" className="ab-h2">
+          <span>04</span> {t('contactTitle')}
+        </h2>
+        <p className="ab-sub">{t('contactBody')}</p>
+        <div className="ab-actions">
+          <a className="ab-btn ab-btn-primary" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          <a className="ab-btn" href={GITHUB_URL} rel="noopener noreferrer">
+            {t('ctaGithub')} ↗
+          </a>
+        </div>
       </section>
-
-      <p className="mt-14 flex flex-wrap md:mt-20 gap-x-8 gap-y-2 border-t border-line-2 pt-8 font-mono text-sm">
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        <a href={GITHUB_URL} rel="noopener noreferrer">
-          github.com/NameCallBob
-        </a>
-      </p>
     </div>
   );
 }

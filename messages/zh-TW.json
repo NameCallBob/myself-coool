@@ -130,7 +130,63 @@
     "experienceLabel": "EXPERIENCE",
     "avatarAlt": "binbin 的線稿頭像:短瀏海、方形細框眼鏡",
     "skillsCore": "主力",
-    "skillsUsed": "用過"
+    "skillsUsed": "用過",
+    "kicker": "全端開發 · FULL-STACK DEVELOPER",
+    "headline": "binbin",
+    "lead": "主力是 React 與 Django。從在學時蓋給校內使用的系統,到 AI 美甲平台與 Django 微服務,習慣一個人把前端、後端與部署接起來。",
+    "statusLabel": "目前狀態",
+    "statProjects": "做過的專案",
+    "statLive": "仍在線上",
+    "statSince": "開始於",
+    "statStack": "用過的技術",
+    "experienceTitle": "經歷",
+    "experienceLede": "工作、學業與參與過的計畫。",
+    "skillsTitle": "技術",
+    "skillsLede": "主力是我最先伸手拿的;其餘是做過、但不敢自稱專長的。",
+    "principlesTitle": "工程原則",
+    "principlesLede": "每一條都來自一件具體的事,寫成規則,不寫成美德。",
+    "ctaTitle": "想聊聊,歡迎來信",
+    "ctaBody": "目前休養中,可以接洽。看看我做過的專案,或直接寫信給我。",
+    "ctaWork": "看專案",
+    "ctaEmail": "寄信給我",
+    "ctaGithub": "GitHub",
+    "servicesTitle": "我做什麼",
+    "services": [
+      {
+        "title": "全端網站與系統",
+        "points": [
+          "React 前台 + Django / DRF 後端一人串起來",
+          "資料模型與權限設計",
+          "從校內系統到上線商店"
+        ],
+        "tech": "React · Django · DRF · MySQL"
+      },
+      {
+        "title": "AI 應用整合",
+        "points": [
+          "BERT 食療推薦模型",
+          "YOLO 影像偵測的安全儀表板",
+          "把模型接進可用的產品"
+        ],
+        "tech": "PyTorch · BERT · YOLO"
+      },
+      {
+        "title": "上線與維運",
+        "points": [
+          "Nginx、Redis、Celery 的實際部署",
+          "JWT 驗證與金流串接",
+          "多個系統至今仍在線上"
+        ],
+        "tech": "Nginx · Redis · Celery · JWT · ECPay"
+      }
+    ],
+    "projectsTitle": "精選專案",
+    "projectsLede": "每個專案都附案例文章:問題、限制、架構與學到的事。",
+    "viewCase": "閱讀案例",
+    "viewLive": "前往網站",
+    "allProjects": "看全部專案 →",
+    "contactTitle": "聯絡我",
+    "contactBody": "目前休養中,可以接洽。想聊專案或合作,直接寄信或到 GitHub 找我。"
   },
   "sections": {
     "selectedProjects": "精選專案",

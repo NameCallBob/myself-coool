@@ -130,7 +130,63 @@
     "experienceLabel": "EXPERIENCE",
     "avatarAlt": "Line portrait of binbin — heavy fringe, thin square glasses",
     "skillsCore": "Core",
-    "skillsUsed": "Also used"
+    "skillsUsed": "Also used",
+    "kicker": "FULL-STACK DEVELOPER",
+    "headline": "binbin",
+    "lead": "React and Django are my core. From campus systems built while studying to an AI nail platform and Django microservices — I'm used to connecting frontend, backend and deployment on my own.",
+    "statusLabel": "Status",
+    "statProjects": "Projects built",
+    "statLive": "Still online",
+    "statSince": "Since",
+    "statStack": "Technologies used",
+    "experienceTitle": "Experience",
+    "experienceLede": "Work, study and programs I took part in.",
+    "skillsTitle": "Stack",
+    "skillsLede": "Core is what I reach for first; the rest I've shipped with but wouldn't call a specialty.",
+    "principlesTitle": "Principles",
+    "principlesLede": "Each one comes from something specific. Written as rules, not virtues.",
+    "ctaTitle": "Let's talk",
+    "ctaBody": "Resting for now, and open to being contacted. Browse what I've built, or write to me directly.",
+    "ctaWork": "See projects",
+    "ctaEmail": "Email me",
+    "ctaGithub": "GitHub",
+    "servicesTitle": "What I do",
+    "services": [
+      {
+        "title": "Full-stack web & systems",
+        "points": [
+          "React frontend + Django / DRF backend, end to end",
+          "Data model and permission design",
+          "From campus systems to a live storefront"
+        ],
+        "tech": "React · Django · DRF · MySQL"
+      },
+      {
+        "title": "AI integration",
+        "points": [
+          "BERT food-therapy recommender",
+          "YOLO-based safety dashboard",
+          "Wiring models into usable products"
+        ],
+        "tech": "PyTorch · BERT · YOLO"
+      },
+      {
+        "title": "Shipping & operations",
+        "points": [
+          "Real deployments with Nginx, Redis, Celery",
+          "JWT auth and payment integration",
+          "Several systems still online today"
+        ],
+        "tech": "Nginx · Redis · Celery · JWT · ECPay"
+      }
+    ],
+    "projectsTitle": "Selected projects",
+    "projectsLede": "Every project has a case study: problem, constraints, architecture and lessons.",
+    "viewCase": "Read case study",
+    "viewLive": "Visit site",
+    "allProjects": "All projects →",
+    "contactTitle": "Get in touch",
+    "contactBody": "Resting for now, and open to being contacted. For projects or collaboration, email me or find me on GitHub."
   },
   "sections": {
     "selectedProjects": "Selected projects",
