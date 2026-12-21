@@ -1,3 +1,4 @@
+import { TechList, techUsage } from '@/components/ui/TechIcon';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
@@ -101,7 +102,9 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
         <div>
           <dt className="tracking-[0.12em] text-faint">STACK</dt>
-          <dd className="mt-2 break-words text-fg">{project.stack.join(' · ')}</dd>
+          <dd className="mt-2 text-fg">
+            <TechList stack={project.stack} usage={techUsage(PROJECTS, loc)} l={loc} />
+          </dd>
         </div>
         <div>
           <dt className="tracking-[0.12em] text-faint">LINKS</dt>

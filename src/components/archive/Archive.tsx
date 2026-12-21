@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
+import { TechList, techUsage } from '@/components/ui/TechIcon';
 import { track } from '@/lib/analytics';
 import { matches, type ArchiveEntry, type ArchiveState } from '../../../content/archive';
 import type { Project } from '../../../content/projects';
@@ -71,6 +72,7 @@ export function Archive({
     () => entries.filter((e) => (!domain || e.domain === domain) && matches(e, query, l)),
     [entries, domain, query, l]
   );
+  const usage = useMemo(() => techUsage(entries, l), [entries, l]);
   const filtering = view !== 'timeline';
 
   const pick = (next: View) => {
@@ -164,7 +166,7 @@ export function Archive({
                   <span className="arc-body">
                     <span className="arc-title">{e.title[l]}</span>
                     <span className="arc-line">{e.oneLiner[l]}</span>
-                    <span className="arc-stack">{e.stack.join(' · ')}</span>
+                    <TechList stack={e.stack} usage={usage} l={l} className="arc-stack" />
                   </span>
                   <span className="arc-meta">
                     <span className="arc-domain">

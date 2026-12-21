@@ -313,12 +313,75 @@
   color: var(--fg-muted);
   max-width: 62ch;
 }
-.arc-stack {
+.tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+}
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
-  overflow-wrap: anywhere;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
+  border: 1.5px solid var(--border-2);
+  border-radius: 999px;
+}
+.tech-chip {
+  position: relative;
+}
+.tech-tip {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  bottom: calc(100% + 0.5rem);
+  display: none;
+  min-width: 12rem;
+  max-width: 18rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--fg);
+  color: var(--bg-deep);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-align: left;
+  pointer-events: none;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.tech-tip b {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.tech-tip i {
+  display: block;
+  font-style: normal;
+}
+.tech-tip i::before {
+  content: '— ';
+}
+.tech-chip:hover > .tech-tip {
+  display: block;
+}
+@media (hover: none) {
+  .tech-tip {
+    display: none !important;
+  }
+}
+.arc-card:hover .tech-chip,
+.arc-card:focus-visible .tech-chip {
+  color: inherit;
+  border-color: currentColor;
 }
 .arc-card:hover .arc-no,
 .arc-card:hover .arc-line,
@@ -616,8 +679,17 @@
     font-size: 0.875rem;
     line-height: 1.6;
   }
-  .arc-stack {
-    display: none;
+  /* glyph-only on phones; chips without a brand mark keep their name */
+  .tech-chip[data-icon] .tech-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tech-chip[data-icon] {
+    padding: 0.35rem;
   }
   .arc-meta {
     margin-top: 0.15rem;
